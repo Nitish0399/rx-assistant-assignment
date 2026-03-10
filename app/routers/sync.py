@@ -18,13 +18,27 @@ def trigger_sync(user_id: UUID):
 @router.get("/sync/status")
 def sync_status(user_id: UUID, db=Depends(get_db)):
     """
-    Return last sync timestamps per service for a given user.
+    Return last sync status per service for a given user.
     """
     rows = (
         db.query(SyncMetadata)
         .filter(SyncMetadata.user_id == user_id)
         .all()
     )
-    out = {row.service: row.last_synced_at for row in rows}
-    return out
+    services = ["gmail", "gcal", "gdrive"]
+    indexed = {row.service: row for row in rows}
+    resp = {}
+    for svc in services:
+        row = indexed.get(svc)
+        if row is None or row.last_synced_at is None:
+            resp[svc] = {
+                "status": "never",
+                "last_synced_at": None,
+            }
+        else:
+            resp[svc] = {
+                "status": "ok",
+                "last_synced_at": row.last_synced_at,
+            }
+    return resp
 

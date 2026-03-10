@@ -27,9 +27,36 @@ class BaseAgent(ABC):
         creation/mutation operations as executes.
         """
         op_lower = operation.lower()
-        if any(word in op_lower for word in ["search", "find", "fetch", "retrieve", "list", "display"]):
+
+        search_markers = [
+            "search",
+            "find",
+            "fetch",
+            "retrieve",
+            "list",
+            "display",
+            "identify",
+            "locate",
+            "look up",
+        ]
+        execute_markers = [
+            "draft",
+            "create",
+            "update",
+            "delete",
+            "send",
+            "move",
+            "share",
+            "cancel",
+            "confirm",
+            "schedule",
+            "reschedule",
+        ]
+
+        if any(marker in op_lower for marker in search_markers):
             return self.search(**params)
-        if any(word in op_lower for word in ["draft", "create", "update", "delete", "send", "move", "share"]):
+        if any(marker in op_lower for marker in execute_markers):
             return self.execute(operation=operation, **params)
+
         return {"summary": f"no-op for {operation}"}
 

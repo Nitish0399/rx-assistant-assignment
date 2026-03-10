@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     openai_api_key: str | None = None
     anthropic_api_key: str | None = None
     embedding_model: str = "text-embedding-3-small"
+    openai_chat_model: str = "gpt-4o-mini"
 
     # Security / auth
     google_client_id: str | None = None

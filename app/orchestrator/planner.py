@@ -25,8 +25,27 @@ class QueryPlanner:
     """
 
     def build_plan(self, intent: IntentModel) -> ExecutionPlan:
-        services = intent.services
+        # Start from services suggested by the classifier, but make sure
+        # they are consistent with the steps we are going to run.
+        services = list(intent.services)
         steps_def = intent.steps
+
+        # If services are missing or incomplete, infer them generically from step text.
+        if not services:
+            inferred: set[str] = set()
+            for step_name in steps_def:
+                step_lower = step_name.lower()
+                if "gmail" in step_lower or "email" in step_lower:
+                    inferred.add("gmail")
+                if "calendar" in step_lower or "event" in step_lower or "gcal" in step_lower:
+                    inferred.add("gcal")
+                if "drive" in step_lower or "file" in step_lower or "document" in step_lower:
+                    inferred.add("drive")
+            if inferred:
+                services = list(inferred)
+            else:
+                # Fallback: default to gmail if nothing can be inferred
+                services = ["gmail"]
 
         steps: List[PlanStep] = []
         for idx, step_name in enumerate(steps_def):
@@ -46,11 +65,12 @@ class QueryPlanner:
 
     @staticmethod
     def _infer_service_for_step(step_name: str, services: List[str]) -> str:
-        if "gmail" in step_name or "email" in step_name:
+        step_lower = step_name.lower()
+        if "gmail" in step_lower or "email" in step_lower:
             return "gmail"
-        if "calendar" in step_name or "event" in step_name or "gcal" in step_name:
+        if "calendar" in step_lower or "event" in step_lower or "gcal" in step_lower:
             return "gcal"
-        if "drive" in step_name or "file" in step_name or "document" in step_name:
+        if "drive" in step_lower or "file" in step_lower or "document" in step_lower:
             return "drive"
         # Fallback: first declared service
         return services[0] if services else "gmail"
