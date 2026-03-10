@@ -1,5 +1,3 @@
-from contextlib import contextmanager
-
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session, declarative_base
 
@@ -20,8 +18,11 @@ SessionLocal = sessionmaker(
 Base = declarative_base()
 
 
-@contextmanager
-def get_db() -> Session:
+def get_db():
+    """
+    FastAPI-compatible DB dependency that yields a Session
+    and ensures it is closed after the request.
+    """
     db = SessionLocal()
     try:
         yield db

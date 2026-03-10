@@ -22,15 +22,14 @@ class BaseAgent(ABC):
 
     def dispatch(self, operation: str, params: Dict[str, Any], context: Dict[str, Any]) -> Dict[str, Any]:
         """
-        Simple dispatcher that maps planner operation names onto
-        higher-level agent methods. For the assignment, we only
-        simulate work and focus on orchestration behavior.
+        Simple dispatcher that maps planner operation names onto higher-level
+        agent methods. We treat 'search-like' operations as read/search, and
+        creation/mutation operations as executes.
         """
-        if "search" in operation or "find" in operation:
-            result = self.search(**params)
-        elif "draft" in operation or "create" in operation or "update" in operation or "delete" in operation:
-            result = self.execute(operation=operation, **params)
-        else:
-            result = {"summary": f"no-op for {operation}"}
-        return result
+        op_lower = operation.lower()
+        if any(word in op_lower for word in ["search", "find", "fetch", "retrieve", "list", "display"]):
+            return self.search(**params)
+        if any(word in op_lower for word in ["draft", "create", "update", "delete", "send", "move", "share"]):
+            return self.execute(operation=operation, **params)
+        return {"summary": f"no-op for {operation}"}
 

@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from .routers import query, auth, sync
+from .routers import query, auth, sync, users
 
 
 def create_app() -> FastAPI:
@@ -13,6 +13,7 @@ def create_app() -> FastAPI:
     app.include_router(query.router, prefix="/api/v1")
     app.include_router(auth.router, prefix="/api/v1")
     app.include_router(sync.router, prefix="/api/v1")
+    app.include_router(users.router, prefix="/api/v1")
 
     return app
 

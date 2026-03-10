@@ -29,7 +29,7 @@ class Orchestrator:
         self.planner = QueryPlanner()
         self.service_orchestrator = ServiceOrchestrator(db=db)
 
-    def handle_query(self, query: str, conversation_id: Optional[UUID]) -> OrchestrationResult:
+    def handle_query(self, query: str, user_id: UUID, conversation_id: Optional[UUID]) -> OrchestrationResult:
         # 1) Classify intent
         intent = self.intent_classifier.classify(query=query, conversation_id=conversation_id)
 
@@ -37,7 +37,7 @@ class Orchestrator:
         plan = self.planner.build_plan(intent=intent)
 
         # 3) Execute plan across agents
-        orchestration_ctx = self.service_orchestrator.execute_plan(plan=plan, intent=intent)
+        orchestration_ctx = self.service_orchestrator.execute_plan(plan=plan, intent=intent, user_id=user_id)
 
         # 4) Synthesize natural language response
         response_text = self.service_orchestrator.synthesize_response(
