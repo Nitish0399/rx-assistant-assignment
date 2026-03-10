@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "Agentic Google Workspace Orchestrator",
+    "_postman_id": "00000000-0000-0000-0000-000000000000",
+    "description": "Postman collection for the Agentic Google Workspace Orchestrator API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Query - Cancel Turkish Airlines flight",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"Cancel my Turkish Airlines flight\",\n  \"conversation_id\": \"b8f1a2ce-5b83-4b4a-97c7-1b3d6f29e001\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/query",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Query - Calendar next week",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"What's on my calendar next week?\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/query",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Query - Prepare for meeting with Acme Corp",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"Prepare for tomorrow's client meeting with Acme Corp\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/query",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Auth - Google OAuth URL",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/auth/google",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "google"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sync - Trigger user sync",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"1a2b3c4d-0000-1111-2222-333344445555\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/sync/trigger",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "sync",
+            "trigger"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sync - Get sync status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/sync/status?user_id=1a2b3c4d-0000-1111-2222-333344445555",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "sync",
+            "status"
+          ],
+          "query": [
+            {
+              "key": "user_id",
+              "value": "1a2b3c4d-0000-1111-2222-333344445555"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ]
+}
+

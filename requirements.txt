@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+pgvector
+redis
+celery
+pydantic
+pydantic-settings
+python-dotenv
+httpx
+openai
+anthropic
+tenacity
+alembic
+pytest
